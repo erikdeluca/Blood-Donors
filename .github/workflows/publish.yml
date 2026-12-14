@@ -30,6 +30,9 @@ jobs:
         with:
           use-public-rspm: true
 
+      - name: Pre-install renv (bypass .Rprofile)
+        run: Rscript --vanilla -e 'install.packages("renv")'
+
       - name: Restore R packages
         uses: r-lib/actions/setup-renv@v2
 

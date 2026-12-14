@@ -19,6 +19,9 @@ RUN uv sync --frozen --no-dev --no-install-project
 
 ENV PATH="/app/.venv/bin:$PATH"
 
+# Inietta GoatCounter nell'index.html di Streamlit con prefisso del sottodominio
+RUN python -c "import pathlib, streamlit; p = pathlib.Path(streamlit.__file__).parent / 'static' / 'index.html'; html = p.read_text(); tag = '<script>window.goatcounter={path:function(p){return location.hostname+p}}</script><script data-goatcounter=\"https://erikdeluca.goatcounter.com/count\" async src=\"//gc.zgo.at/count.js\"></script></head>'; assert '</head>' in html; p.write_text(html.replace('</head>', tag, 1))"
+
 COPY . .
 
 EXPOSE 8501
