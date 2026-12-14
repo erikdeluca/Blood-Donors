@@ -2,11 +2,25 @@ services:
   app:
     build: .
     container_name: blood_donors_app
-    restart: unless-stopped
+    restart: no
     ports:
       - "8501:8501"
     networks:
       - cloudflare_net
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=blood-donors"
+      - "traefik.enable=true"
+      - "traefik.docker.allownonrunning=true"
+      - "traefik.docker.network=cloudflare_net"
+      - "traefik.http.routers.blood-donors.rule=Host(`blood-donors.erikdeluca.it`)"
+      - "traefik.http.routers.blood-donors.entrypoints=web"
+      - "traefik.http.routers.blood-donors.middlewares=blood-donors-sablier"
+      - "traefik.http.services.blood-donors.loadbalancer.server.port=8501"
+      - "traefik.http.middlewares.blood-donors-sablier.plugin.sablier.group=blood-donors"
+      - "traefik.http.middlewares.blood-donors-sablier.plugin.sablier.sablierUrl=http://sablier:10000"
+      - "traefik.http.middlewares.blood-donors-sablier.plugin.sablier.sessionDuration=2h"
+      - "traefik.http.middlewares.blood-donors-sablier.plugin.sablier.dynamic.displayName=Blood Donors"
 
 networks:
   cloudflare_net:
