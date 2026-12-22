@@ -635,7 +635,7 @@ spec_glmnet <- linear_reg(
   )|>
   set_engine("glmnet")
 
-data_grid <- grid_regular(penalty(c(5, 0)),
+data_grid <- grid_regular(penalty(c(-5, 0)),
                           mixture(c(0, 1)),
                           levels = 30)
 

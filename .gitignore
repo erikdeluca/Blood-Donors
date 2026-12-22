@@ -16,3 +16,5 @@ __pycache__/
 docker-compose.override.yml
 
 .env
+
+**/*.quarto_ipynb
