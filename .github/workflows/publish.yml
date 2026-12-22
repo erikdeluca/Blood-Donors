@@ -60,5 +60,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           QUARTO_PYTHON: ${{ github.workspace }}/.venv/bin/python
+          RETICULATE_PYTHON: ${{ github.workspace }}/.venv/bin/python
         run: |
           quarto publish gh-pages --no-prompt
