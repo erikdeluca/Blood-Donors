@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,16 @@
 
 <title>Analysis in R – Blood Donation Predictor</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -73,15 +79,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4f0b36f01d91bc04d016df2bb15fe38a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-15035b37578c21035856135ca2541074.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -140,9 +146,10 @@ cookieconsent.run({
   
 <link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+<script data-goatcounter="https://erikdeluca.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -179,11 +186,11 @@ window.Quarto = {
 <meta property="og:image:width" content="672">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -194,8 +201,7 @@ window.Quarto = {
     <span class="navbar-title">Blood Donation Predictor</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -235,6 +241,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -243,7 +250,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -281,7 +288,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -376,23 +383,23 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>             <span class="st">"The sample was stratified by the variables donation_type and gender"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="cwatfgmcug" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#cwatfgmcug table {
+<div id="fdnympbczv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fdnympbczv table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#cwatfgmcug thead, #cwatfgmcug tbody, #cwatfgmcug tfoot, #cwatfgmcug tr, #cwatfgmcug td, #cwatfgmcug th {
+#fdnympbczv thead, #fdnympbczv tbody, #fdnympbczv tfoot, #fdnympbczv tr, #fdnympbczv td, #fdnympbczv th {
   border-style: none;
 }
 
-#cwatfgmcug p {
+#fdnympbczv p {
   margin: 0;
   padding: 0;
 }
 
-#cwatfgmcug .gt_table {
+#fdnympbczv .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -418,12 +425,12 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-left-color: #D3D3D3;
 }
 
-#cwatfgmcug .gt_caption {
+#fdnympbczv .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#cwatfgmcug .gt_title {
+#fdnympbczv .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -435,7 +442,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-bottom-width: 0;
 }
 
-#cwatfgmcug .gt_subtitle {
+#fdnympbczv .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -447,7 +454,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-top-width: 0;
 }
 
-#cwatfgmcug .gt_heading {
+#fdnympbczv .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -459,13 +466,13 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-right-color: #D3D3D3;
 }
 
-#cwatfgmcug .gt_bottom_border {
+#fdnympbczv .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#cwatfgmcug .gt_col_headings {
+#fdnympbczv .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -480,7 +487,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-right-color: #D3D3D3;
 }
 
-#cwatfgmcug .gt_col_heading {
+#fdnympbczv .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -500,7 +507,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   overflow-x: hidden;
 }
 
-#cwatfgmcug .gt_column_spanner_outer {
+#fdnympbczv .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -512,15 +519,15 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   padding-right: 4px;
 }
 
-#cwatfgmcug .gt_column_spanner_outer:first-child {
+#fdnympbczv .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#cwatfgmcug .gt_column_spanner_outer:last-child {
+#fdnympbczv .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#cwatfgmcug .gt_column_spanner {
+#fdnympbczv .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -532,11 +539,11 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   width: 100%;
 }
 
-#cwatfgmcug .gt_spanner_row {
+#fdnympbczv .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#cwatfgmcug .gt_group_heading {
+#fdnympbczv .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -562,7 +569,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   text-align: left;
 }
 
-#cwatfgmcug .gt_empty_group_heading {
+#fdnympbczv .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -577,15 +584,15 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   vertical-align: middle;
 }
 
-#cwatfgmcug .gt_from_md > :first-child {
+#fdnympbczv .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#cwatfgmcug .gt_from_md > :last-child {
+#fdnympbczv .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#cwatfgmcug .gt_row {
+#fdnympbczv .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -604,7 +611,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   overflow-x: hidden;
 }
 
-#cwatfgmcug .gt_stub {
+#fdnympbczv .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -617,7 +624,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   padding-right: 5px;
 }
 
-#cwatfgmcug .gt_stub_row_group {
+#fdnympbczv .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -631,15 +638,15 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   vertical-align: top;
 }
 
-#cwatfgmcug .gt_row_group_first td {
+#fdnympbczv .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#cwatfgmcug .gt_row_group_first th {
+#fdnympbczv .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#cwatfgmcug .gt_summary_row {
+#fdnympbczv .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -649,16 +656,16 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   padding-right: 5px;
 }
 
-#cwatfgmcug .gt_first_summary_row {
+#fdnympbczv .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#cwatfgmcug .gt_first_summary_row.thick {
+#fdnympbczv .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#cwatfgmcug .gt_last_summary_row {
+#fdnympbczv .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -668,7 +675,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-bottom-color: #D3D3D3;
 }
 
-#cwatfgmcug .gt_grand_summary_row {
+#fdnympbczv .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -678,7 +685,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   padding-right: 5px;
 }
 
-#cwatfgmcug .gt_first_grand_summary_row {
+#fdnympbczv .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -688,7 +695,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-top-color: #D3D3D3;
 }
 
-#cwatfgmcug .gt_last_grand_summary_row_top {
+#fdnympbczv .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -698,11 +705,11 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-bottom-color: #D3D3D3;
 }
 
-#cwatfgmcug .gt_striped {
+#fdnympbczv .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#cwatfgmcug .gt_table_body {
+#fdnympbczv .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -711,7 +718,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-bottom-color: #D3D3D3;
 }
 
-#cwatfgmcug .gt_footnotes {
+#fdnympbczv .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -725,7 +732,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-right-color: #D3D3D3;
 }
 
-#cwatfgmcug .gt_footnote {
+#fdnympbczv .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -734,7 +741,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   padding-right: 5px;
 }
 
-#cwatfgmcug .gt_sourcenotes {
+#fdnympbczv .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -748,7 +755,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-right-color: #D3D3D3;
 }
 
-#cwatfgmcug .gt_sourcenote {
+#fdnympbczv .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -756,72 +763,72 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   padding-right: 5px;
 }
 
-#cwatfgmcug .gt_left {
+#fdnympbczv .gt_left {
   text-align: left;
 }
 
-#cwatfgmcug .gt_center {
+#fdnympbczv .gt_center {
   text-align: center;
 }
 
-#cwatfgmcug .gt_right {
+#fdnympbczv .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#cwatfgmcug .gt_font_normal {
+#fdnympbczv .gt_font_normal {
   font-weight: normal;
 }
 
-#cwatfgmcug .gt_font_bold {
+#fdnympbczv .gt_font_bold {
   font-weight: bold;
 }
 
-#cwatfgmcug .gt_font_italic {
+#fdnympbczv .gt_font_italic {
   font-style: italic;
 }
 
-#cwatfgmcug .gt_super {
+#fdnympbczv .gt_super {
   font-size: 65%;
 }
 
-#cwatfgmcug .gt_footnote_marks {
+#fdnympbczv .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#cwatfgmcug .gt_asterisk {
+#fdnympbczv .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#cwatfgmcug .gt_indent_1 {
+#fdnympbczv .gt_indent_1 {
   text-indent: 5px;
 }
 
-#cwatfgmcug .gt_indent_2 {
+#fdnympbczv .gt_indent_2 {
   text-indent: 10px;
 }
 
-#cwatfgmcug .gt_indent_3 {
+#fdnympbczv .gt_indent_3 {
   text-indent: 15px;
 }
 
-#cwatfgmcug .gt_indent_4 {
+#fdnympbczv .gt_indent_4 {
   text-indent: 20px;
 }
 
-#cwatfgmcug .gt_indent_5 {
+#fdnympbczv .gt_indent_5 {
   text-indent: 25px;
 }
 
-#cwatfgmcug .katex-display {
+#fdnympbczv .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#cwatfgmcug div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fdnympbczv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -850,108 +857,108 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_left" headers="donor class">P</td>
-<td class="gt_row gt_left" headers="donation type">SANGUE</td>
-<td class="gt_row gt_right" headers="birth year">1996</td>
-<td class="gt_row gt_right" headers="birth cohort">1995</td>
-<td class="gt_row gt_right" headers="first donation year">2016</td>
-<td class="gt_row gt_right" headers="first donation cohort">2015</td>
-<td class="gt_row gt_right" headers="number of donations">2</td>
+<td class="gt_row gt_left" headers="donor-class">P</td>
+<td class="gt_row gt_left" headers="donation-type">SANGUE</td>
+<td class="gt_row gt_right" headers="birth-year">1963</td>
+<td class="gt_row gt_right" headers="birth-cohort">1960</td>
+<td class="gt_row gt_right" headers="first-donation-year">2009</td>
+<td class="gt_row gt_right" headers="first-donation-cohort">2005</td>
+<td class="gt_row gt_right" headers="number-of-donations">2</td>
 <td class="gt_row gt_left" headers="gender">F</td>
-<td class="gt_row gt_right" headers="year">2021</td>
-<td class="gt_row gt_right" headers="age">25</td>
-<td class="gt_row gt_right" headers="unique number">27086334</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="donor class">P</td>
-<td class="gt_row gt_left" headers="donation type">PLASMAF</td>
-<td class="gt_row gt_right" headers="birth year">1961</td>
-<td class="gt_row gt_right" headers="birth cohort">1960</td>
-<td class="gt_row gt_right" headers="first donation year">1981</td>
-<td class="gt_row gt_right" headers="first donation cohort">1980</td>
-<td class="gt_row gt_right" headers="number of donations">6</td>
-<td class="gt_row gt_left" headers="gender">M</td>
-<td class="gt_row gt_right" headers="year">2016</td>
-<td class="gt_row gt_right" headers="age">55</td>
-<td class="gt_row gt_right" headers="unique number">26469954</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="donor class">O</td>
-<td class="gt_row gt_left" headers="donation type">SANGUE</td>
-<td class="gt_row gt_right" headers="birth year">1985</td>
-<td class="gt_row gt_right" headers="birth cohort">1985</td>
-<td class="gt_row gt_right" headers="first donation year">2013</td>
-<td class="gt_row gt_right" headers="first donation cohort">2010</td>
-<td class="gt_row gt_right" headers="number of donations">1</td>
-<td class="gt_row gt_left" headers="gender">M</td>
 <td class="gt_row gt_right" headers="year">2013</td>
-<td class="gt_row gt_right" headers="age">28</td>
-<td class="gt_row gt_right" headers="unique number">27015783</td>
+<td class="gt_row gt_right" headers="age">50</td>
+<td class="gt_row gt_right" headers="unique-number">26929332</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="donor class">P</td>
-<td class="gt_row gt_left" headers="donation type">AFPLTPLASM</td>
-<td class="gt_row gt_right" headers="birth year">1956</td>
-<td class="gt_row gt_right" headers="birth cohort">1955</td>
-<td class="gt_row gt_right" headers="first donation year">1976</td>
-<td class="gt_row gt_right" headers="first donation cohort">1975</td>
-<td class="gt_row gt_right" headers="number of donations">1</td>
-<td class="gt_row gt_left" headers="gender">F</td>
+<td class="gt_row gt_left" headers="donor-class">P</td>
+<td class="gt_row gt_left" headers="donation-type">PLASMAF</td>
+<td class="gt_row gt_right" headers="birth-year">1984</td>
+<td class="gt_row gt_right" headers="birth-cohort">1980</td>
+<td class="gt_row gt_right" headers="first-donation-year">2005</td>
+<td class="gt_row gt_right" headers="first-donation-cohort">2005</td>
+<td class="gt_row gt_right" headers="number-of-donations">1</td>
+<td class="gt_row gt_left" headers="gender">M</td>
 <td class="gt_row gt_right" headers="year">2022</td>
-<td class="gt_row gt_right" headers="age">66</td>
-<td class="gt_row gt_right" headers="unique number">26470992</td>
+<td class="gt_row gt_right" headers="age">38</td>
+<td class="gt_row gt_right" headers="unique-number">26821989</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="donor class">P</td>
-<td class="gt_row gt_left" headers="donation type">PLASMAF</td>
-<td class="gt_row gt_right" headers="birth year">1967</td>
-<td class="gt_row gt_right" headers="birth cohort">1965</td>
-<td class="gt_row gt_right" headers="first donation year">1990</td>
-<td class="gt_row gt_right" headers="first donation cohort">1990</td>
-<td class="gt_row gt_right" headers="number of donations">2</td>
-<td class="gt_row gt_left" headers="gender">F</td>
-<td class="gt_row gt_right" headers="year">2019</td>
-<td class="gt_row gt_right" headers="age">52</td>
-<td class="gt_row gt_right" headers="unique number">26458137</td>
+<td class="gt_row gt_left" headers="donor-class">P</td>
+<td class="gt_row gt_left" headers="donation-type">SANGUE</td>
+<td class="gt_row gt_right" headers="birth-year">1977</td>
+<td class="gt_row gt_right" headers="birth-cohort">1975</td>
+<td class="gt_row gt_right" headers="first-donation-year">2002</td>
+<td class="gt_row gt_right" headers="first-donation-cohort">2000</td>
+<td class="gt_row gt_right" headers="number-of-donations">2</td>
+<td class="gt_row gt_left" headers="gender">M</td>
+<td class="gt_row gt_right" headers="year">2011</td>
+<td class="gt_row gt_right" headers="age">34</td>
+<td class="gt_row gt_right" headers="unique-number">26763486</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="donor class">P</td>
-<td class="gt_row gt_left" headers="donation type">AFPLTPLASM</td>
-<td class="gt_row gt_right" headers="birth year">1977</td>
-<td class="gt_row gt_right" headers="birth cohort">1975</td>
-<td class="gt_row gt_right" headers="first donation year">2001</td>
-<td class="gt_row gt_right" headers="first donation cohort">2000</td>
-<td class="gt_row gt_right" headers="number of donations">1</td>
-<td class="gt_row gt_left" headers="gender">M</td>
-<td class="gt_row gt_right" headers="year">2023</td>
-<td class="gt_row gt_right" headers="age">46</td>
-<td class="gt_row gt_right" headers="unique number">26679741</td>
+<td class="gt_row gt_left" headers="donor-class">P</td>
+<td class="gt_row gt_left" headers="donation-type">AFPLTPLASM</td>
+<td class="gt_row gt_right" headers="birth-year">1961</td>
+<td class="gt_row gt_right" headers="birth-cohort">1960</td>
+<td class="gt_row gt_right" headers="first-donation-year">2005</td>
+<td class="gt_row gt_right" headers="first-donation-cohort">2005</td>
+<td class="gt_row gt_right" headers="number-of-donations">3</td>
+<td class="gt_row gt_left" headers="gender">F</td>
+<td class="gt_row gt_right" headers="year">2012</td>
+<td class="gt_row gt_right" headers="age">51</td>
+<td class="gt_row gt_right" headers="unique-number">26828319</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="donor class">P</td>
-<td class="gt_row gt_left" headers="donation type">PLTAFE</td>
-<td class="gt_row gt_right" headers="birth year">1988</td>
-<td class="gt_row gt_right" headers="birth cohort">1985</td>
-<td class="gt_row gt_right" headers="first donation year">2006</td>
-<td class="gt_row gt_right" headers="first donation cohort">2005</td>
-<td class="gt_row gt_right" headers="number of donations">1</td>
-<td class="gt_row gt_left" headers="gender">M</td>
+<td class="gt_row gt_left" headers="donor-class">P</td>
+<td class="gt_row gt_left" headers="donation-type">PLASMAF</td>
+<td class="gt_row gt_right" headers="birth-year">1966</td>
+<td class="gt_row gt_right" headers="birth-cohort">1965</td>
+<td class="gt_row gt_right" headers="first-donation-year">2004</td>
+<td class="gt_row gt_right" headers="first-donation-cohort">2000</td>
+<td class="gt_row gt_right" headers="number-of-donations">5</td>
+<td class="gt_row gt_left" headers="gender">F</td>
 <td class="gt_row gt_right" headers="year">2014</td>
-<td class="gt_row gt_right" headers="age">26</td>
-<td class="gt_row gt_right" headers="unique number">26865045</td>
+<td class="gt_row gt_right" headers="age">48</td>
+<td class="gt_row gt_right" headers="unique-number">26811375</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="donor class">P</td>
-<td class="gt_row gt_left" headers="donation type">PLTAFE</td>
-<td class="gt_row gt_right" headers="birth year">1955</td>
-<td class="gt_row gt_right" headers="birth cohort">1955</td>
-<td class="gt_row gt_right" headers="first donation year">1993</td>
-<td class="gt_row gt_right" headers="first donation cohort">1990</td>
-<td class="gt_row gt_right" headers="number of donations">2</td>
+<td class="gt_row gt_left" headers="donor-class">P</td>
+<td class="gt_row gt_left" headers="donation-type">AFPLTPLASM</td>
+<td class="gt_row gt_right" headers="birth-year">1991</td>
+<td class="gt_row gt_right" headers="birth-cohort">1990</td>
+<td class="gt_row gt_right" headers="first-donation-year">2009</td>
+<td class="gt_row gt_right" headers="first-donation-cohort">2005</td>
+<td class="gt_row gt_right" headers="number-of-donations">2</td>
+<td class="gt_row gt_left" headers="gender">M</td>
+<td class="gt_row gt_right" headers="year">2017</td>
+<td class="gt_row gt_right" headers="age">26</td>
+<td class="gt_row gt_right" headers="unique-number">26931009</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="donor-class">P</td>
+<td class="gt_row gt_left" headers="donation-type">PLTAFE</td>
+<td class="gt_row gt_right" headers="birth-year">1959</td>
+<td class="gt_row gt_right" headers="birth-cohort">1955</td>
+<td class="gt_row gt_right" headers="first-donation-year">2000</td>
+<td class="gt_row gt_right" headers="first-donation-cohort">2000</td>
+<td class="gt_row gt_right" headers="number-of-donations">2</td>
+<td class="gt_row gt_left" headers="gender">M</td>
+<td class="gt_row gt_right" headers="year">2011</td>
+<td class="gt_row gt_right" headers="age">52</td>
+<td class="gt_row gt_right" headers="unique-number">26642073</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="donor-class">P</td>
+<td class="gt_row gt_left" headers="donation-type">PLTAFE</td>
+<td class="gt_row gt_right" headers="birth-year">1967</td>
+<td class="gt_row gt_right" headers="birth-cohort">1965</td>
+<td class="gt_row gt_right" headers="first-donation-year">2001</td>
+<td class="gt_row gt_right" headers="first-donation-cohort">2000</td>
+<td class="gt_row gt_right" headers="number-of-donations">2</td>
 <td class="gt_row gt_left" headers="gender">F</td>
-<td class="gt_row gt_right" headers="year">2013</td>
-<td class="gt_row gt_right" headers="age">58</td>
-<td class="gt_row gt_right" headers="unique number">26490003</td>
+<td class="gt_row gt_right" headers="year">2009</td>
+<td class="gt_row gt_right" headers="age">42</td>
+<td class="gt_row gt_right" headers="unique-number">26678469</td>
 </tr>
 </tbody>
 </table>
@@ -1109,23 +1116,23 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_overall</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="bkwaskuxch" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#bkwaskuxch table {
+<div id="lvvpyxombf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lvvpyxombf table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#bkwaskuxch thead, #bkwaskuxch tbody, #bkwaskuxch tfoot, #bkwaskuxch tr, #bkwaskuxch td, #bkwaskuxch th {
+#lvvpyxombf thead, #lvvpyxombf tbody, #lvvpyxombf tfoot, #lvvpyxombf tr, #lvvpyxombf td, #lvvpyxombf th {
   border-style: none;
 }
 
-#bkwaskuxch p {
+#lvvpyxombf p {
   margin: 0;
   padding: 0;
 }
 
-#bkwaskuxch .gt_table {
+#lvvpyxombf .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1151,12 +1158,12 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-left-color: #D3D3D3;
 }
 
-#bkwaskuxch .gt_caption {
+#lvvpyxombf .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#bkwaskuxch .gt_title {
+#lvvpyxombf .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1168,7 +1175,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-bottom-width: 0;
 }
 
-#bkwaskuxch .gt_subtitle {
+#lvvpyxombf .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1180,7 +1187,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-top-width: 0;
 }
 
-#bkwaskuxch .gt_heading {
+#lvvpyxombf .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1192,13 +1199,13 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-right-color: #D3D3D3;
 }
 
-#bkwaskuxch .gt_bottom_border {
+#lvvpyxombf .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#bkwaskuxch .gt_col_headings {
+#lvvpyxombf .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1213,7 +1220,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-right-color: #D3D3D3;
 }
 
-#bkwaskuxch .gt_col_heading {
+#lvvpyxombf .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1233,7 +1240,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   overflow-x: hidden;
 }
 
-#bkwaskuxch .gt_column_spanner_outer {
+#lvvpyxombf .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1245,15 +1252,15 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   padding-right: 4px;
 }
 
-#bkwaskuxch .gt_column_spanner_outer:first-child {
+#lvvpyxombf .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#bkwaskuxch .gt_column_spanner_outer:last-child {
+#lvvpyxombf .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#bkwaskuxch .gt_column_spanner {
+#lvvpyxombf .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1265,11 +1272,11 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   width: 100%;
 }
 
-#bkwaskuxch .gt_spanner_row {
+#lvvpyxombf .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#bkwaskuxch .gt_group_heading {
+#lvvpyxombf .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1295,7 +1302,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   text-align: left;
 }
 
-#bkwaskuxch .gt_empty_group_heading {
+#lvvpyxombf .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1310,15 +1317,15 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   vertical-align: middle;
 }
 
-#bkwaskuxch .gt_from_md > :first-child {
+#lvvpyxombf .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#bkwaskuxch .gt_from_md > :last-child {
+#lvvpyxombf .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#bkwaskuxch .gt_row {
+#lvvpyxombf .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1337,7 +1344,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   overflow-x: hidden;
 }
 
-#bkwaskuxch .gt_stub {
+#lvvpyxombf .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1350,7 +1357,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   padding-right: 5px;
 }
 
-#bkwaskuxch .gt_stub_row_group {
+#lvvpyxombf .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1364,15 +1371,15 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   vertical-align: top;
 }
 
-#bkwaskuxch .gt_row_group_first td {
+#lvvpyxombf .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#bkwaskuxch .gt_row_group_first th {
+#lvvpyxombf .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#bkwaskuxch .gt_summary_row {
+#lvvpyxombf .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1382,16 +1389,16 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   padding-right: 5px;
 }
 
-#bkwaskuxch .gt_first_summary_row {
+#lvvpyxombf .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#bkwaskuxch .gt_first_summary_row.thick {
+#lvvpyxombf .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#bkwaskuxch .gt_last_summary_row {
+#lvvpyxombf .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1401,7 +1408,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-bottom-color: #D3D3D3;
 }
 
-#bkwaskuxch .gt_grand_summary_row {
+#lvvpyxombf .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1411,7 +1418,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   padding-right: 5px;
 }
 
-#bkwaskuxch .gt_first_grand_summary_row {
+#lvvpyxombf .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1421,7 +1428,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-top-color: #D3D3D3;
 }
 
-#bkwaskuxch .gt_last_grand_summary_row_top {
+#lvvpyxombf .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1431,11 +1438,11 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-bottom-color: #D3D3D3;
 }
 
-#bkwaskuxch .gt_striped {
+#lvvpyxombf .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#bkwaskuxch .gt_table_body {
+#lvvpyxombf .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1444,7 +1451,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-bottom-color: #D3D3D3;
 }
 
-#bkwaskuxch .gt_footnotes {
+#lvvpyxombf .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1458,7 +1465,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-right-color: #D3D3D3;
 }
 
-#bkwaskuxch .gt_footnote {
+#lvvpyxombf .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1467,7 +1474,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   padding-right: 5px;
 }
 
-#bkwaskuxch .gt_sourcenotes {
+#lvvpyxombf .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1481,7 +1488,7 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   border-right-color: #D3D3D3;
 }
 
-#bkwaskuxch .gt_sourcenote {
+#lvvpyxombf .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1489,72 +1496,72 @@ dbl (8): birth_year, birth_cohort, first_donation_year, first_donation_cohor...
   padding-right: 5px;
 }
 
-#bkwaskuxch .gt_left {
+#lvvpyxombf .gt_left {
   text-align: left;
 }
 
-#bkwaskuxch .gt_center {
+#lvvpyxombf .gt_center {
   text-align: center;
 }
 
-#bkwaskuxch .gt_right {
+#lvvpyxombf .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#bkwaskuxch .gt_font_normal {
+#lvvpyxombf .gt_font_normal {
   font-weight: normal;
 }
 
-#bkwaskuxch .gt_font_bold {
+#lvvpyxombf .gt_font_bold {
   font-weight: bold;
 }
 
-#bkwaskuxch .gt_font_italic {
+#lvvpyxombf .gt_font_italic {
   font-style: italic;
 }
 
-#bkwaskuxch .gt_super {
+#lvvpyxombf .gt_super {
   font-size: 65%;
 }
 
-#bkwaskuxch .gt_footnote_marks {
+#lvvpyxombf .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#bkwaskuxch .gt_asterisk {
+#lvvpyxombf .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#bkwaskuxch .gt_indent_1 {
+#lvvpyxombf .gt_indent_1 {
   text-indent: 5px;
 }
 
-#bkwaskuxch .gt_indent_2 {
+#lvvpyxombf .gt_indent_2 {
   text-indent: 10px;
 }
 
-#bkwaskuxch .gt_indent_3 {
+#lvvpyxombf .gt_indent_3 {
   text-indent: 15px;
 }
 
-#bkwaskuxch .gt_indent_4 {
+#lvvpyxombf .gt_indent_4 {
   text-indent: 20px;
 }
 
-#bkwaskuxch .gt_indent_5 {
+#lvvpyxombf .gt_indent_5 {
   text-indent: 25px;
 }
 
-#bkwaskuxch .katex-display {
+#lvvpyxombf .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#bkwaskuxch div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#lvvpyxombf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1679,23 +1686,23 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_overall</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="qemqxwniia" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qemqxwniia table {
+<div id="jfrzagppax" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jfrzagppax table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qemqxwniia thead, #qemqxwniia tbody, #qemqxwniia tfoot, #qemqxwniia tr, #qemqxwniia td, #qemqxwniia th {
+#jfrzagppax thead, #jfrzagppax tbody, #jfrzagppax tfoot, #jfrzagppax tr, #jfrzagppax td, #jfrzagppax th {
   border-style: none;
 }
 
-#qemqxwniia p {
+#jfrzagppax p {
   margin: 0;
   padding: 0;
 }
 
-#qemqxwniia .gt_table {
+#jfrzagppax .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1721,12 +1728,12 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   border-left-color: #D3D3D3;
 }
 
-#qemqxwniia .gt_caption {
+#jfrzagppax .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qemqxwniia .gt_title {
+#jfrzagppax .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1738,7 +1745,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   border-bottom-width: 0;
 }
 
-#qemqxwniia .gt_subtitle {
+#jfrzagppax .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1750,7 +1757,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   border-top-width: 0;
 }
 
-#qemqxwniia .gt_heading {
+#jfrzagppax .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1762,13 +1769,13 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   border-right-color: #D3D3D3;
 }
 
-#qemqxwniia .gt_bottom_border {
+#jfrzagppax .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qemqxwniia .gt_col_headings {
+#jfrzagppax .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1783,7 +1790,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   border-right-color: #D3D3D3;
 }
 
-#qemqxwniia .gt_col_heading {
+#jfrzagppax .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1803,7 +1810,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   overflow-x: hidden;
 }
 
-#qemqxwniia .gt_column_spanner_outer {
+#jfrzagppax .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1815,15 +1822,15 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   padding-right: 4px;
 }
 
-#qemqxwniia .gt_column_spanner_outer:first-child {
+#jfrzagppax .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qemqxwniia .gt_column_spanner_outer:last-child {
+#jfrzagppax .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qemqxwniia .gt_column_spanner {
+#jfrzagppax .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1835,11 +1842,11 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   width: 100%;
 }
 
-#qemqxwniia .gt_spanner_row {
+#jfrzagppax .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qemqxwniia .gt_group_heading {
+#jfrzagppax .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1865,7 +1872,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   text-align: left;
 }
 
-#qemqxwniia .gt_empty_group_heading {
+#jfrzagppax .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1880,15 +1887,15 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   vertical-align: middle;
 }
 
-#qemqxwniia .gt_from_md > :first-child {
+#jfrzagppax .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qemqxwniia .gt_from_md > :last-child {
+#jfrzagppax .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qemqxwniia .gt_row {
+#jfrzagppax .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1907,7 +1914,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   overflow-x: hidden;
 }
 
-#qemqxwniia .gt_stub {
+#jfrzagppax .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1920,7 +1927,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   padding-right: 5px;
 }
 
-#qemqxwniia .gt_stub_row_group {
+#jfrzagppax .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1934,15 +1941,15 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   vertical-align: top;
 }
 
-#qemqxwniia .gt_row_group_first td {
+#jfrzagppax .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qemqxwniia .gt_row_group_first th {
+#jfrzagppax .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qemqxwniia .gt_summary_row {
+#jfrzagppax .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1952,16 +1959,16 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   padding-right: 5px;
 }
 
-#qemqxwniia .gt_first_summary_row {
+#jfrzagppax .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qemqxwniia .gt_first_summary_row.thick {
+#jfrzagppax .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qemqxwniia .gt_last_summary_row {
+#jfrzagppax .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1971,7 +1978,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   border-bottom-color: #D3D3D3;
 }
 
-#qemqxwniia .gt_grand_summary_row {
+#jfrzagppax .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1981,7 +1988,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   padding-right: 5px;
 }
 
-#qemqxwniia .gt_first_grand_summary_row {
+#jfrzagppax .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1991,7 +1998,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   border-top-color: #D3D3D3;
 }
 
-#qemqxwniia .gt_last_grand_summary_row_top {
+#jfrzagppax .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2001,11 +2008,11 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   border-bottom-color: #D3D3D3;
 }
 
-#qemqxwniia .gt_striped {
+#jfrzagppax .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qemqxwniia .gt_table_body {
+#jfrzagppax .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2014,7 +2021,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   border-bottom-color: #D3D3D3;
 }
 
-#qemqxwniia .gt_footnotes {
+#jfrzagppax .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2028,7 +2035,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   border-right-color: #D3D3D3;
 }
 
-#qemqxwniia .gt_footnote {
+#jfrzagppax .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2037,7 +2044,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   padding-right: 5px;
 }
 
-#qemqxwniia .gt_sourcenotes {
+#jfrzagppax .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2051,7 +2058,7 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   border-right-color: #D3D3D3;
 }
 
-#qemqxwniia .gt_sourcenote {
+#jfrzagppax .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2059,72 +2066,72 @@ N = 108,690<span class="gt_footnote_marks" style="white-space:nowrap;font-style:
   padding-right: 5px;
 }
 
-#qemqxwniia .gt_left {
+#jfrzagppax .gt_left {
   text-align: left;
 }
 
-#qemqxwniia .gt_center {
+#jfrzagppax .gt_center {
   text-align: center;
 }
 
-#qemqxwniia .gt_right {
+#jfrzagppax .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qemqxwniia .gt_font_normal {
+#jfrzagppax .gt_font_normal {
   font-weight: normal;
 }
 
-#qemqxwniia .gt_font_bold {
+#jfrzagppax .gt_font_bold {
   font-weight: bold;
 }
 
-#qemqxwniia .gt_font_italic {
+#jfrzagppax .gt_font_italic {
   font-style: italic;
 }
 
-#qemqxwniia .gt_super {
+#jfrzagppax .gt_super {
   font-size: 65%;
 }
 
-#qemqxwniia .gt_footnote_marks {
+#jfrzagppax .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qemqxwniia .gt_asterisk {
+#jfrzagppax .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qemqxwniia .gt_indent_1 {
+#jfrzagppax .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qemqxwniia .gt_indent_2 {
+#jfrzagppax .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qemqxwniia .gt_indent_3 {
+#jfrzagppax .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qemqxwniia .gt_indent_4 {
+#jfrzagppax .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qemqxwniia .gt_indent_5 {
+#jfrzagppax .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qemqxwniia .katex-display {
+#jfrzagppax .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qemqxwniia div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#jfrzagppax div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3054,14 +3061,14 @@ Number of Fisher Scoring iterations: 7</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidymodels)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stderr">
-<pre><code>── Attaching packages ────────────────────────────────────── tidymodels 1.4.1 ──</code></pre>
+<pre><code>── Attaching packages ────────────────────────────────────── tidymodels 1.5.0 ──</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>✔ dials        1.4.2     ✔ tailor       0.1.0
-✔ infer        1.1.0     ✔ tune         2.0.1
-✔ modeldata    1.5.1     ✔ workflows    1.3.0
-✔ parsnip      1.4.1     ✔ workflowsets 1.1.1
-✔ recipes      1.3.1     ✔ yardstick    1.3.2
+<pre><code>✔ dials        1.4.5     ✔ tailor       0.1.0
+✔ infer        1.1.0     ✔ tune         2.1.0
+✔ modeldata    1.6.0     ✔ workflows    1.3.0
+✔ parsnip      1.6.1     ✔ workflowsets 1.1.1
+✔ recipes      1.4.0     ✔ yardstick    1.5.0
 ✔ rsample      1.3.2     </code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
@@ -3327,23 +3334,23 @@ Number of Fisher Scoring iterations: 5</code></pre>
 <span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="sgepyntozo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#sgepyntozo table {
+<div id="zyxgvatims" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#zyxgvatims table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#sgepyntozo thead, #sgepyntozo tbody, #sgepyntozo tfoot, #sgepyntozo tr, #sgepyntozo td, #sgepyntozo th {
+#zyxgvatims thead, #zyxgvatims tbody, #zyxgvatims tfoot, #zyxgvatims tr, #zyxgvatims td, #zyxgvatims th {
   border-style: none;
 }
 
-#sgepyntozo p {
+#zyxgvatims p {
   margin: 0;
   padding: 0;
 }
 
-#sgepyntozo .gt_table {
+#zyxgvatims .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3369,12 +3376,12 @@ Number of Fisher Scoring iterations: 5</code></pre>
   border-left-color: #D3D3D3;
 }
 
-#sgepyntozo .gt_caption {
+#zyxgvatims .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#sgepyntozo .gt_title {
+#zyxgvatims .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3386,7 +3393,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   border-bottom-width: 0;
 }
 
-#sgepyntozo .gt_subtitle {
+#zyxgvatims .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3398,7 +3405,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   border-top-width: 0;
 }
 
-#sgepyntozo .gt_heading {
+#zyxgvatims .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3410,13 +3417,13 @@ Number of Fisher Scoring iterations: 5</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#sgepyntozo .gt_bottom_border {
+#zyxgvatims .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#sgepyntozo .gt_col_headings {
+#zyxgvatims .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3431,7 +3438,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#sgepyntozo .gt_col_heading {
+#zyxgvatims .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3451,7 +3458,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   overflow-x: hidden;
 }
 
-#sgepyntozo .gt_column_spanner_outer {
+#zyxgvatims .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3463,15 +3470,15 @@ Number of Fisher Scoring iterations: 5</code></pre>
   padding-right: 4px;
 }
 
-#sgepyntozo .gt_column_spanner_outer:first-child {
+#zyxgvatims .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#sgepyntozo .gt_column_spanner_outer:last-child {
+#zyxgvatims .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#sgepyntozo .gt_column_spanner {
+#zyxgvatims .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3483,11 +3490,11 @@ Number of Fisher Scoring iterations: 5</code></pre>
   width: 100%;
 }
 
-#sgepyntozo .gt_spanner_row {
+#zyxgvatims .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#sgepyntozo .gt_group_heading {
+#zyxgvatims .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3513,7 +3520,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   text-align: left;
 }
 
-#sgepyntozo .gt_empty_group_heading {
+#zyxgvatims .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3528,15 +3535,15 @@ Number of Fisher Scoring iterations: 5</code></pre>
   vertical-align: middle;
 }
 
-#sgepyntozo .gt_from_md > :first-child {
+#zyxgvatims .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#sgepyntozo .gt_from_md > :last-child {
+#zyxgvatims .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#sgepyntozo .gt_row {
+#zyxgvatims .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3555,7 +3562,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   overflow-x: hidden;
 }
 
-#sgepyntozo .gt_stub {
+#zyxgvatims .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3568,7 +3575,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   padding-right: 5px;
 }
 
-#sgepyntozo .gt_stub_row_group {
+#zyxgvatims .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3582,15 +3589,15 @@ Number of Fisher Scoring iterations: 5</code></pre>
   vertical-align: top;
 }
 
-#sgepyntozo .gt_row_group_first td {
+#zyxgvatims .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#sgepyntozo .gt_row_group_first th {
+#zyxgvatims .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#sgepyntozo .gt_summary_row {
+#zyxgvatims .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3600,16 +3607,16 @@ Number of Fisher Scoring iterations: 5</code></pre>
   padding-right: 5px;
 }
 
-#sgepyntozo .gt_first_summary_row {
+#zyxgvatims .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#sgepyntozo .gt_first_summary_row.thick {
+#zyxgvatims .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#sgepyntozo .gt_last_summary_row {
+#zyxgvatims .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3619,7 +3626,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#sgepyntozo .gt_grand_summary_row {
+#zyxgvatims .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3629,7 +3636,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   padding-right: 5px;
 }
 
-#sgepyntozo .gt_first_grand_summary_row {
+#zyxgvatims .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3639,7 +3646,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   border-top-color: #D3D3D3;
 }
 
-#sgepyntozo .gt_last_grand_summary_row_top {
+#zyxgvatims .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3649,11 +3656,11 @@ Number of Fisher Scoring iterations: 5</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#sgepyntozo .gt_striped {
+#zyxgvatims .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#sgepyntozo .gt_table_body {
+#zyxgvatims .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3662,7 +3669,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#sgepyntozo .gt_footnotes {
+#zyxgvatims .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3676,7 +3683,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#sgepyntozo .gt_footnote {
+#zyxgvatims .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3685,7 +3692,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   padding-right: 5px;
 }
 
-#sgepyntozo .gt_sourcenotes {
+#zyxgvatims .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3699,7 +3706,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#sgepyntozo .gt_sourcenote {
+#zyxgvatims .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3707,72 +3714,72 @@ Number of Fisher Scoring iterations: 5</code></pre>
   padding-right: 5px;
 }
 
-#sgepyntozo .gt_left {
+#zyxgvatims .gt_left {
   text-align: left;
 }
 
-#sgepyntozo .gt_center {
+#zyxgvatims .gt_center {
   text-align: center;
 }
 
-#sgepyntozo .gt_right {
+#zyxgvatims .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#sgepyntozo .gt_font_normal {
+#zyxgvatims .gt_font_normal {
   font-weight: normal;
 }
 
-#sgepyntozo .gt_font_bold {
+#zyxgvatims .gt_font_bold {
   font-weight: bold;
 }
 
-#sgepyntozo .gt_font_italic {
+#zyxgvatims .gt_font_italic {
   font-style: italic;
 }
 
-#sgepyntozo .gt_super {
+#zyxgvatims .gt_super {
   font-size: 65%;
 }
 
-#sgepyntozo .gt_footnote_marks {
+#zyxgvatims .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#sgepyntozo .gt_asterisk {
+#zyxgvatims .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#sgepyntozo .gt_indent_1 {
+#zyxgvatims .gt_indent_1 {
   text-indent: 5px;
 }
 
-#sgepyntozo .gt_indent_2 {
+#zyxgvatims .gt_indent_2 {
   text-indent: 10px;
 }
 
-#sgepyntozo .gt_indent_3 {
+#zyxgvatims .gt_indent_3 {
   text-indent: 15px;
 }
 
-#sgepyntozo .gt_indent_4 {
+#zyxgvatims .gt_indent_4 {
   text-indent: 20px;
 }
 
-#sgepyntozo .gt_indent_5 {
+#zyxgvatims .gt_indent_5 {
   text-indent: 25px;
 }
 
-#sgepyntozo .katex-display {
+#zyxgvatims .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#sgepyntozo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#zyxgvatims div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3982,7 +3989,8 @@ Number of Fisher Scoring iterations: 5</code></pre>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -3991,8 +3999,69 @@ Number of Fisher Scoring iterations: 5</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -4006,6 +4075,7 @@ Number of Fisher Scoring iterations: 5</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -4168,44 +4238,54 @@ Number of Fisher Scoring iterations: 5</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -4303,6 +4383,9 @@ Number of Fisher Scoring iterations: 5</code></pre>
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">
