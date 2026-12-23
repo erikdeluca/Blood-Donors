@@ -62,4 +62,6 @@ jobs:
           QUARTO_PYTHON: ${{ github.workspace }}/.venv/bin/python
           RETICULATE_PYTHON: ${{ github.workspace }}/.venv/bin/python
         run: |
+          "$RETICULATE_PYTHON" -c "import sys, pyprojroot; print(sys.executable, pyprojroot.__file__)"
+          Rscript -e 'print(reticulate::py_config())'
           quarto publish gh-pages --no-prompt
