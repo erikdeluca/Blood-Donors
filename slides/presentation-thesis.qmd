@@ -69,12 +69,17 @@ author-meta: "Erik De Luca"
 #| include: false
 # source("../renv/activate.R")
 # indico a reticulate quale versione di python usare, in modo da avere tutti i pacchetti già salvati
-python_path <- Sys.which("python")
-if (python_path == "") {
-  try(reticulate::use_condaenv("blood-donors", required = FALSE), silent = TRUE)
+# svolgo quest'operazione solo se non è già stato indicato un python da usare, es. RETICULATE_PYTHON=/path/to/python
+# in questo modo non va in crash nella gh
+if (!nzchar(Sys.getenv("RETICULATE_PYTHON"))) {
   python_path <- Sys.which("python")
-}else{
-  Sys.setenv(RETICULATE_PYTHON = python_path)
+  if (python_path == "") {
+    try(reticulate::use_condaenv("blood-donors", required = FALSE), silent = TRUE)
+    python_path <- Sys.which("python")
+  }
+  if (nzchar(python_path)) {
+    Sys.setenv(RETICULATE_PYTHON = python_path)
+  }
 }
 # here::i_am("/slides/presentation-thesis.qmd")
 pacman::p_load(

@@ -5,6 +5,8 @@ on:
   push:
     branches:
       - master
+  pull_request:
+    branches: [master]
 
 permissions:
   contents: write
@@ -30,6 +32,16 @@ jobs:
         with:
           use-public-rspm: true
 
+      - name: Install R system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libfreetype6-dev \
+            libpng-dev \
+            libtiff-dev \
+            libjpeg-dev \
+            libwebp-dev
+
       - name: Pre-install renv (bypass .Rprofile)
         run: Rscript --vanilla -e 'install.packages("renv", repos = "https://cloud.r-project.org")'
 
@@ -48,5 +60,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           QUARTO_PYTHON: ${{ github.workspace }}/.venv/bin/python
+          RETICULATE_PYTHON: ${{ github.workspace }}/.venv/bin/python
         run: |
           quarto publish gh-pages --no-prompt
