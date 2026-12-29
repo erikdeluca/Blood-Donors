@@ -26,9 +26,7 @@ notebooks = [
     "polars>=2.1.0",
     "scikit-learn>=1.9.1",
 ]
-quarto = [
-    "shiny>=1.9.0",
-]
+quarto = []
 dev = [
     { include-group = "notebooks" },
     "google-genai>=3.6.1",
