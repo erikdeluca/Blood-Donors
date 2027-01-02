@@ -1,63 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://erikdeluca.it/Blood-Donors/slides/presentation-PML-exam.html</loc>
-    <lastmod>2026-12-29T20:02:15.254Z</lastmod>
-  </url>
-  <url>
-    <loc>https://erikdeluca.it/Blood-Donors/notebooks/Bayesian HMM GLM.html</loc>
-    <lastmod>2026-12-29T20:02:15.088Z</lastmod>
-  </url>
-  <url>
-    <loc>https://erikdeluca.it/Blood-Donors/notebooks/Bayesian HMM GLM - improved.html</loc>
-    <lastmod>2026-12-29T20:02:15.082Z</lastmod>
-  </url>
-  <url>
-    <loc>https://erikdeluca.it/Blood-Donors/notebooks/Bayesian models.html</loc>
-    <lastmod>2026-12-29T20:02:15.091Z</lastmod>
+    <loc>https://erikdeluca.it/Blood-Donors/slides/presentation-thesis.html</loc>
+    <lastmod>2027-01-02T11:18:26.352Z</lastmod>
   </url>
   <url>
     <loc>https://erikdeluca.it/Blood-Donors/notebooks/Bayesian HMM with covariates.html</loc>
-    <lastmod>2026-12-29T20:02:15.088Z</lastmod>
-  </url>
-  <url>
-    <loc>https://erikdeluca.it/Blood-Donors/notebooks/models_in_R.html</loc>
-    <lastmod>2026-12-29T20:02:15.103Z</lastmod>
-  </url>
-  <url>
-    <loc>https://erikdeluca.it/Blood-Donors/index.html</loc>
-    <lastmod>2026-12-29T20:02:15.077Z</lastmod>
-  </url>
-  <url>
-    <loc>https://erikdeluca.it/Blood-Donors/notebooks.html</loc>
-    <lastmod>2026-12-29T20:02:15.079Z</lastmod>
-  </url>
-  <url>
-    <loc>https://erikdeluca.it/Blood-Donors/notebooks/explorative-analysis.html</loc>
-    <lastmod>2026-12-29T20:02:15.091Z</lastmod>
+    <lastmod>2027-01-02T11:18:26.160Z</lastmod>
   </url>
   <url>
     <loc>https://erikdeluca.it/Blood-Donors/notebooks/Number of latent state 2.html</loc>
-    <lastmod>2026-12-29T20:02:15.091Z</lastmod>
-  </url>
-  <url>
-    <loc>https://erikdeluca.it/Blood-Donors/notebooks/Number of latent states.html</loc>
-    <lastmod>2026-12-29T20:02:15.091Z</lastmod>
-  </url>
-  <url>
-    <loc>https://erikdeluca.it/Blood-Donors/notebooks/HMM.html</loc>
-    <lastmod>2026-12-29T20:02:15.091Z</lastmod>
-  </url>
-  <url>
-    <loc>https://erikdeluca.it/Blood-Donors/notebooks/Bayesian HMM.html</loc>
-    <lastmod>2026-12-29T20:02:15.089Z</lastmod>
+    <lastmod>2027-01-02T11:18:26.162Z</lastmod>
   </url>
   <url>
     <loc>https://erikdeluca.it/Blood-Donors/notebooks/data_cleaning.html</loc>
-    <lastmod>2026-12-29T20:02:15.091Z</lastmod>
+    <lastmod>2027-01-02T11:18:26.163Z</lastmod>
   </url>
   <url>
-    <loc>https://erikdeluca.it/Blood-Donors/slides/presentation-thesis.html</loc>
-    <lastmod>2026-12-29T20:02:15.255Z</lastmod>
+    <loc>https://erikdeluca.it/Blood-Donors/notebooks/explorative-analysis.html</loc>
+    <lastmod>2027-01-02T11:18:26.163Z</lastmod>
+  </url>
+  <url>
+    <loc>https://erikdeluca.it/Blood-Donors/notebooks/Bayesian HMM GLM - improved.html</loc>
+    <lastmod>2027-01-02T11:18:26.152Z</lastmod>
+  </url>
+  <url>
+    <loc>https://erikdeluca.it/Blood-Donors/index.html</loc>
+    <lastmod>2027-01-02T11:18:26.147Z</lastmod>
+  </url>
+  <url>
+    <loc>https://erikdeluca.it/Blood-Donors/notebooks.html</loc>
+    <lastmod>2027-01-02T11:18:26.148Z</lastmod>
+  </url>
+  <url>
+    <loc>https://erikdeluca.it/Blood-Donors/notebooks/Number of latent states.html</loc>
+    <lastmod>2027-01-02T11:18:26.162Z</lastmod>
+  </url>
+  <url>
+    <loc>https://erikdeluca.it/Blood-Donors/notebooks/Bayesian models.html</loc>
+    <lastmod>2027-01-02T11:18:26.162Z</lastmod>
+  </url>
+  <url>
+    <loc>https://erikdeluca.it/Blood-Donors/notebooks/models_in_R.html</loc>
+    <lastmod>2027-01-02T11:18:26.176Z</lastmod>
+  </url>
+  <url>
+    <loc>https://erikdeluca.it/Blood-Donors/notebooks/Bayesian HMM.html</loc>
+    <lastmod>2027-01-02T11:18:26.161Z</lastmod>
+  </url>
+  <url>
+    <loc>https://erikdeluca.it/Blood-Donors/notebooks/Bayesian HMM GLM.html</loc>
+    <lastmod>2027-01-02T11:18:26.160Z</lastmod>
+  </url>
+  <url>
+    <loc>https://erikdeluca.it/Blood-Donors/notebooks/HMM.html</loc>
+    <lastmod>2027-01-02T11:18:26.162Z</lastmod>
+  </url>
+  <url>
+    <loc>https://erikdeluca.it/Blood-Donors/slides/presentation-PML-exam.html</loc>
+    <lastmod>2027-01-02T11:18:26.352Z</lastmod>
   </url>
 </urlset>
